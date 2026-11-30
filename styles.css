@@ -671,6 +671,49 @@ textarea.field-input { min-height: 96px; padding: 12px 16px; resize: vertical; }
   .up-next button { grid-template-columns: 56px 1fr auto; gap: 12px; }
 }
 
+/* =========================================================
+   SCROLL MOTION (only active once JS adds html.motion)
+   ========================================================= */
+.motion .rv {
+  opacity: 0; transform: translate3d(0, 36px, 0) scale(0.985);
+  transition: opacity 0.9s var(--ease) var(--d, 0ms), transform 0.9s var(--ease) var(--d, 0ms), box-shadow 0.35s var(--ease);
+}
+.motion .rv.in { opacity: 1; transform: none; }
+.motion .card.rv.in:hover { transform: translateY(-4px); }
+.motion .mentor.rv.in:hover .mentor-portrait .initials { transform: scale(1.08); }
+.mentor-portrait .initials { transition: transform 0.8s var(--ease); }
+
+/* headings wipe in from the left */
+.motion .section-head.rv h2 { clip-path: inset(-15% 100% -25% 0); transition: clip-path 1.1s var(--ease) 0.1s; }
+.motion .section-head.rv.in h2 { clip-path: inset(-15% -5% -25% 0); }
+
+/* foil rules draw across when revealed */
+.motion .step.rv.foil-rule::before { transform: scaleX(0); transform-origin: left; transition: transform 1.2s var(--ease) calc(var(--d, 0ms) + 0.15s); }
+.motion .step.rv.in.foil-rule::before { transform: scaleX(1); }
+
+/* progress bars fill when the card appears */
+.motion .card.rv .bar i { transform: scaleX(0); transform-origin: left; transition: transform 1.2s var(--ease) calc(var(--d, 0ms) + 0.3s), width 0.8s var(--ease); }
+.motion .card.rv.in .bar i { transform: scaleX(1); }
+
+/* the cover glint also passes once as each card arrives */
+.motion .card.rv.in .cover::after { animation: glint-once 1.4s var(--ease) calc(var(--d, 0ms) + 0.4s); }
+@keyframes glint-once { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+
+.cover-icon { transition: opacity 0.3s; will-change: transform; }
+.hero-copy, .up-next { will-change: transform; }
+
+/* scroll progress in foil */
+.scroll-progress {
+  position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 60;
+  transform-origin: left; transform: scaleX(0);
+  background: linear-gradient(90deg, var(--foil-1), var(--foil-hi) 50%, var(--foil-2));
+  pointer-events: none;
+}
+
+/* nav tucks away on scroll down */
+.nav { transition: background 0.3s, border-color 0.3s, transform 0.45s var(--ease); }
+.nav.tucked { transform: translateY(-100%); }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
   .foil, .bar i, .foil-rule::before { animation: none !important; background-position: 100% 0; }
