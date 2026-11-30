@@ -229,8 +229,9 @@
       $("#resultCount").textContent = `${list.length} masterclass${list.length === 1 ? "" : "es"}${state.cat !== "all" ? " in " + CATS[state.cat] : ""}`;
       $("#grid").innerHTML = list.length ? list.map(cardHTML).join("") :
         `<div class="empty"><h3>No masterclasses found</h3><p>Try a different search or category.</p><button class="btn btn-ghost btn-sm" id="resetFilters" style="margin-top:12px">Reset filters</button></div>`;
+      motionRefresh();
     };
-    if (withSkeleton && !reduced) { skeletons(Math.min(6, Math.max(filtered().length, 3))); loadTimer = setTimeout(draw, 700); }
+    if (withSkeleton && !reduced) { skeletons(Math.min(6, Math.max(filtered().length, 3))); motionRefresh(); loadTimer = setTimeout(draw, 700); }
     else draw();
   }
 
@@ -652,7 +653,7 @@
     const b = e.target.closest("[data-bill]"); if (!b) return;
     billing = b.dataset.bill;
     $$("#billToggle button").forEach((x) => { x.classList.toggle("active", x === b); x.setAttribute("aria-selected", x === b); });
-    moveTogglePill(); renderPlans();
+    moveTogglePill(); renderPlans(); motionRefresh();
   });
   $("#plans").addEventListener("click", (e) => { const b = e.target.closest("[data-plan]"); if (b) toast(`${b.dataset.plan} membership selected — our concierge will be in touch`, "spark"); });
 
@@ -709,6 +710,82 @@
   });
   $$("[data-icon]").forEach((el) => { el.innerHTML = icon(el.dataset.icon); });
 
+  /* ---------- Scroll motion ----------
+     Content is only hidden once this code is running (html.motion),
+     and is revealed by a direct position check on every scroll frame,
+     so nothing can stay invisible. */
+  const RV_SELECTOR = ".hero-copy > *, .up-next-title, .up-next li, .section-head, .card, .skel-card, .step, .mentor, .quote, .plan, .faq-wrap > div:first-child, .faq details, .cta, .footer-grid > div";
+  let motionOn = false;
+  function markReveals() {
+    $$(RV_SELECTOR).forEach((el) => {
+      if (el.dataset.rv) return;
+      el.dataset.rv = "1";
+      el.classList.add("rv");
+      const idx = el.parentElement ? [...el.parentElement.children].indexOf(el) : 0;
+      el.style.setProperty("--d", `${Math.min(idx % 6, 5) * 80}ms`);
+    });
+  }
+  function checkReveals() {
+    const h = window.innerHeight;
+    $$(".rv:not(.in)").forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.top < h * 0.9 && r.bottom > -50) {
+        el.classList.add("in");
+        setTimeout(() => el.style.setProperty("--d", "0ms"), 1400); // so hover isn't delayed later
+      }
+    });
+  }
+  function motionRefresh() { if (!motionOn) return; markReveals(); checkReveals(); }
+
+  function setupScrollMotion() {
+    if (reduced) return;
+    motionOn = true;
+    document.documentElement.classList.add("motion");
+    const bar = document.createElement("div");
+    bar.className = "scroll-progress"; bar.setAttribute("aria-hidden", "true");
+    document.body.appendChild(bar);
+
+    const heroCopy = $(".hero-copy"), upNext = $(".up-next");
+    let lastY = window.scrollY, ticking = false;
+
+    const frame = () => {
+      ticking = false;
+      const y = window.scrollY, h = window.innerHeight;
+      const max = document.documentElement.scrollHeight - h;
+      bar.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
+
+      // hero parallax: copy drifts up and fades, list lags behind
+      if (y < h * 1.2) {
+        heroCopy.style.transform = `translate3d(0, ${y * -0.12}px, 0)`;
+        heroCopy.style.opacity = String(Math.max(0.15, 1 - y / (h * 0.9)));
+        upNext.style.transform = `translate3d(0, ${y * -0.05}px, 0)`;
+      }
+
+      // cover icons float against the scroll
+      $$(".card .cover-icon").forEach((ic) => {
+        const r = ic.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > h) return;
+        const off = (r.top + r.height / 2 - h / 2) / h; // -0.5..0.5
+        ic.style.transform = `translate3d(0, ${off * -28}px, 0) rotate(${off * -10}deg)`;
+      });
+
+      // nav: tuck away while scrolling down, return when scrolling up
+      const menuOpen = $("#navLinks").classList.contains("open");
+      nav.classList.toggle("tucked", !menuOpen && y > 500 && y > lastY + 2);
+      if (y < lastY - 2 || y < 500) nav.classList.remove("tucked");
+      lastY = y;
+
+      checkReveals();
+    };
+    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    markReveals();
+    requestAnimationFrame(() => requestAnimationFrame(frame));
+    // last-resort safety: anything already scrolled past is shown
+    setTimeout(() => $$(".rv:not(.in)").forEach((el) => { if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add("in"); }), 2500);
+  }
+
   /* ---------- Init ---------- */
   renderChips();
   renderGrid(true);
@@ -718,6 +795,7 @@
   renderFaq();
   renderUpNext();
   updateBag();
+  setupScrollMotion();
   observeReveals();
   requestAnimationFrame(moveTogglePill);
   window.addEventListener("resize", moveTogglePill);
