@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aurelia — Premium Masterclasses</title>
+  <meta name="description" content="Book intimate, world-class masterclasses with master practitioners. Limited seats, unforgettable craft.">
+  <meta name="theme-color" content="#07070a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- NAV -->
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a href="#top" class="logo" aria-label="Aurelia home"><span class="logo-mark">A</span>AURELIA</a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#courses">Masterclasses</a>
+        <a href="#instructors">Mentors</a>
+        <a href="#membership">Membership</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="bag-btn" id="openBookings" aria-label="My bookings">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M3 9V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v3a3 3 0 0 0 0 6v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a3 3 0 0 0 0-6z"/><path d="M13 5v2M13 11v2M13 17v2"/></svg>
+          <span class="bag-count" id="bagCount">0</span>
+        </button>
+        <a href="#courses" class="btn btn-gold btn-sm shine">Reserve a seat</a>
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <div class="hero-bg">
+        <div class="grid-lines"></div>
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+      </div>
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow fade-up">Winter Season 2026 · Now booking</span>
+          <h1>
+            <span class="line"><span>Learn from</span></span>
+            <span class="line"><span class="serif-i shimmer-text">the masters</span></span>
+            <span class="line"><span>in rooms of twelve.</span></span>
+          </h1>
+          <p class="hero-lead fade-up" style="animation-delay:.4s">Intimate, invitation-quality masterclasses in design, music, gastronomy and leadership — taught by practitioners at the very top of their craft. Seats are deliberately few.</p>
+          <div class="hero-cta fade-up" style="animation-delay:.55s">
+            <a href="#courses" class="btn btn-gold shine">Explore masterclasses
+              <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="#membership" class="btn btn-ghost">View membership</a>
+          </div>
+          <div class="hero-proof fade-up" style="animation-delay:.7s">
+            <div class="avatars">
+              <span style="background:#e8c98a">EM</span><span style="background:#c9b3e6">KW</span><span style="background:#9fd6c1">PR</span><span style="background:#f0b8a0">DO</span>
+            </div>
+            <div><span class="stars">★★★★★</span><br>4.97 from 3,200+ alumni</div>
+          </div>
+        </div>
+
+        <div class="hero-visual fade-up" style="animation-delay:.5s" aria-hidden="true">
+          <div class="float-card fc-main">
+            <div class="cover" style="--h1:38;--h2:265">
+              <span class="cover-icon" data-icon="design"></span>
+              <div class="badges"><span class="badge badge-gold shimmer-border">Featured</span></div>
+            </div>
+            <div class="fc-body">
+              <span class="cat">Design</span>
+              <h4>Luxury Brand Identity</h4>
+              <div class="bar"><i style="width:82%"></i></div>
+              <div class="fc-row"><span>Only 3 seats left</span><b class="shimmer-text" style="font-family:var(--serif);font-size:24px">$1,490</b></div>
+            </div>
+          </div>
+          <div class="float-card fc-ticket shine">
+            <small>Admit one · Premium</small>
+            <div class="t-title">Modern Jazz Piano</div>
+            <div class="t-meta"><span>Sat, Dec 12</span><span>18:00</span><span>Seat A4</span></div>
+          </div>
+          <div class="float-card fc-pill"><span class="dot"></span>Sofia just booked a seat</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <div class="container">
+      <div class="stats reveal">
+        <div class="stat"><b data-count="3200" data-suffix="+">0</b><span>Alumni worldwide</span></div>
+        <div class="stat"><b data-count="48">0</b><span>Master practitioners</span></div>
+        <div class="stat"><b data-count="12">0</b><span>Max seats per class</span></div>
+        <div class="stat"><b data-count="98" data-suffix="%">0</b><span>Would book again</span></div>
+      </div>
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track" id="marquee"></div>
+      </div>
+    </div>
+
+    <!-- CATALOG -->
+    <section class="section" id="courses">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">The Collection</span>
+            <h2>This season's <span class="serif-i shimmer-text">masterclasses</span></h2>
+          </div>
+          <p>Each programme is capped at a handful of seats, so every student gets real time with their mentor. Choose a class, pick a date, and reserve in under a minute.</p>
+        </div>
+
+        <div class="toolbar" role="search">
+          <div class="chips" id="chips" role="tablist" aria-label="Category"></div>
+          <div class="tools-right">
+            <label class="search">
+              <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+              <input id="searchInput" type="search" placeholder="Search class or mentor" aria-label="Search classes">
+            </label>
+            <select class="select" id="levelSel" aria-label="Level">
+              <option value="all">All levels</option>
+              <option value="Beginner">Beginner</option>
+              <option value="Intermediate">Intermediate</option>
+              <option value="Advanced">Advanced</option>
+            </select>
+            <select class="select" id="sortSel" aria-label="Sort">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: low to high</option>
+              <option value="price-desc">Price: high to low</option>
+              <option value="rating">Top rated</option>
+              <option value="soon">Starting soon</option>
+              <option value="seats">Fewest seats left</option>
+            </select>
+          </div>
+        </div>
+        <p class="result-count" id="resultCount" aria-live="polite"></p>
+        <div class="grid" id="grid"></div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">The Experience</span>
+            <h2>Effortless from <span class="serif-i">first click</span><br>to final bow.</h2>
+          </div>
+        </div>
+        <div class="steps">
+          <div class="step reveal shimmer-border">
+            <div class="step-num shimmer-text">01</div>
+            <h3>Choose your craft</h3>
+            <p>Browse a curated season of masterclasses. Every mentor is hand-selected and every syllabus reviewed.</p>
+          </div>
+          <div class="step reveal shimmer-border" style="transition-delay:.1s">
+            <div class="step-num shimmer-text">02</div>
+            <h3>Reserve your seat</h3>
+            <p>Pick a date and an experience tier — from Standard to Private VIP — and see live seat availability.</p>
+          </div>
+          <div class="step reveal shimmer-border" style="transition-delay:.2s">
+            <div class="step-num shimmer-text">03</div>
+            <h3>Arrive &amp; transform</h3>
+            <p>Receive your digital ticket, a welcome kit and lifetime access to session recordings and alumni salons.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSTRUCTORS -->
+    <section class="section" id="instructors" style="padding-top:0">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">The Mentors</span>
+            <h2>Taught by people who<br><span class="serif-i shimmer-text">define their field</span></h2>
+          </div>
+          <p>Award winners, founders, principal artists and Michelin-starred chefs — teaching on their own terms, in small rooms.</p>
+        </div>
+        <div class="mentors" id="mentors"></div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Alumni Voices</span>
+            <h2>Worth every <span class="serif-i">minute</span>.</h2>
+          </div>
+        </div>
+      </div>
+      <div class="quotes"><div class="quotes-track" id="quotes"></div></div>
+    </section>
+
+    <!-- MEMBERSHIP -->
+    <section class="section" id="membership" style="padding-top:0">
+      <div class="container">
+        <div class="section-head reveal" style="align-items:center">
+          <div>
+            <span class="eyebrow">Membership</span>
+            <h2>Go further with <span class="serif-i shimmer-text">Aurelia Circle</span></h2>
+          </div>
+          <div class="toggle" id="billToggle" role="tablist" aria-label="Billing period">
+            <span class="pill" id="togglePill"></span>
+            <button class="active" data-bill="monthly" role="tab" aria-selected="true">Monthly</button>
+            <button data-bill="yearly" role="tab" aria-selected="false">Yearly<span class="save">−20%</span></button>
+          </div>
+        </div>
+        <div class="plans" id="plans"></div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq" style="padding-top:0">
+      <div class="container faq-wrap">
+        <div class="reveal">
+          <span class="eyebrow">Questions</span>
+          <h2 style="margin-top:16px">Everything you<br>need to <span class="serif-i">know</span>.</h2>
+          <p class="muted" style="margin-top:20px;max-width:360px">Can't find your answer? Our concierge replies within the hour, seven days a week.</p>
+          <a href="mailto:concierge@example.com" class="btn btn-ghost" style="margin-top:12px">Contact concierge</a>
+        </div>
+        <div class="faq reveal" id="faqList"></div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="container">
+      <div class="cta reveal shimmer-border">
+        <span class="eyebrow">The Winter Edit</span>
+        <h2>Be first to hear when <span class="serif-i shimmer-text">new seats</span> open.</h2>
+        <p>Members of our list get 48-hour early access to every new season — and an occasional letter from our mentors.</p>
+        <form class="newsletter" id="newsletter" novalidate>
+          <input type="email" placeholder="Your email address" aria-label="Email address" required>
+          <button class="btn btn-gold shine" type="submit">Join the list</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#top" class="logo"><span class="logo-mark">A</span>AURELIA</a>
+          <p class="muted" style="max-width:320px;margin-top:18px;font-size:14px">Premium masterclasses for the curious and the committed. Small rooms. Great mentors. Lasting craft.</p>
+        </div>
+        <div><h5>Explore</h5><ul><li><a href="#courses">Masterclasses</a></li><li><a href="#instructors">Mentors</a></li><li><a href="#membership">Membership</a></li><li><a href="#" data-open-bookings>My bookings</a></li></ul></div>
+        <div><h5>Company</h5><ul><li><a href="#">Our story</a></li><li><a href="#">Teach with us</a></li><li><a href="#">Corporate gifting</a></li><li><a href="#">Press</a></li></ul></div>
+        <div><h5>Support</h5><ul><li><a href="#faq">FAQ</a></li><li><a href="#">Refund policy</a></li><li><a href="#">Accessibility</a></li><li><a href="#">Terms &amp; privacy</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 Aurelia Masterclasses. All rights reserved.</span><span>Crafted with care · Demo booking experience</span></div>
+    </div>
+  </footer>
+
+  <!-- COURSE DETAIL MODAL -->
+  <div class="overlay" id="detailOverlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="detailTitle" id="detailModal"></div>
+  </div>
+
+  <!-- BOOKING MODAL -->
+  <div class="overlay" id="bookOverlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-label="Book a masterclass" id="bookModal"></div>
+  </div>
+
+  <!-- BOOKINGS DRAWER -->
+  <div class="overlay drawer-overlay" id="drawerOverlay" aria-hidden="true">
+    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <div class="drawer-head">
+        <h3 id="drawerTitle">My bookings</h3>
+        <button class="close-btn" data-close aria-label="Close"><svg class="icon" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <div class="drawer-body" id="drawerBody"></div>
+    </aside>
+  </div>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
