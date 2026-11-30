@@ -86,6 +86,23 @@
       modules: [["Physiology", "CO₂ tolerance and the nervous system"], ["Protocols", "Down-regulate, up-regulate, focus"], ["Under pressure", "Breath for stage, sport and boardroom"]] },
   ];
 
+  // Free-licensed Unsplash photos (hotlinked, as Unsplash permits)
+  const PHOTOS = {
+    c1: "photo-1716540103530-cc33cdd20cde",  // black box with gold emblem
+    c2: "photo-1520523839897-bd0b52f945a0",  // piano close-up
+    c3: "photo-1623334044303-241021148842",  // croissants
+    c4: "photo-1506863530036-1efeddceb993",  // black-and-white portrait
+    c5: "photo-1431540015161-0bf868a2d407",  // boardroom table
+    c6: "photo-1522075782449-e45a34f1ddfb",  // overlooking mountains
+    c7: "photo-1531297484001-80022131f5a1",  // laptop
+    c8: "photo-1547595628-c61a29f496f0",     // wine being poured
+    c9: "photo-1574717024653-61fd2cf4d44d",  // editing timeline
+    c10: "photo-1465847899084-d164df4dedc6", // violinists
+    c11: "photo-1521791136064-7986c2920216", // handshake
+    c12: "photo-1761034114082-c2d63456a82a", // studio class
+  };
+  const photoUrl = (id, w) => `https://images.unsplash.com/${PHOTOS[id]}?auto=format&fit=crop&w=${w}&q=70`;
+
   const TIERS = [
     { id: "standard", name: "Standard", mult: 1, desc: "Reserved seat, course materials, recordings for 1 year" },
     { id: "premium", name: "Premium", mult: 1.35, desc: "Front-row seat, lifetime recordings, curated welcome kit" },
@@ -161,8 +178,10 @@
       if (left === 0) badges += `<span class="badge">Sold out</span>`;
       else if (left <= 3) badges += `<span class="badge badge-hot">${left} seat${left > 1 ? "s" : ""} left</span>`;
     }
+    const w = cls.includes("detail") ? 1600 : cls.includes("sum") ? 600 : 800;
     return `<div class="cover ${cls}" style="--tone:var(--tone-${c.cat})">
       <span class="cover-icon">${icon(c.cat)}</span>
+      ${PHOTOS[c.id] ? `<img class="cover-img" src="${photoUrl(c.id, w)}" alt="" loading="lazy" decoding="async" onload="this.classList.add('loaded')" onerror="this.remove()">` : ""}
       <div class="badges">${badges}</div>
     </div>`;
   }
@@ -761,12 +780,12 @@
         upNext.style.transform = `translate3d(0, ${y * -0.05}px, 0)`;
       }
 
-      // cover icons float against the scroll
-      $$(".card .cover-icon").forEach((ic) => {
-        const r = ic.getBoundingClientRect();
+      // cover photos drift inside their frame (parallax)
+      $$(".card .cover-img").forEach((im) => {
+        const r = im.parentElement.getBoundingClientRect();
         if (r.bottom < 0 || r.top > h) return;
-        const off = (r.top + r.height / 2 - h / 2) / h; // -0.5..0.5
-        ic.style.transform = `translate3d(0, ${off * -28}px, 0) rotate(${off * -10}deg)`;
+        const off = (r.top + r.height / 2 - h / 2) / h; // about -0.5..0.5
+        im.style.transform = `translate3d(0, ${off * -24}px, 0)`;
       });
 
       // nav: tuck away while scrolling down, return when scrolling up
