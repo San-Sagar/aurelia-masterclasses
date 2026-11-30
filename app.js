@@ -157,14 +157,13 @@
     const left = seatsLeft(c);
     let badges = "";
     if (extraBadges) {
-      if (c.featured) badges += `<span class="badge badge-gold shimmer-border">${icon("spark")}Featured</span>`;
+      if (c.featured) badges += `<span class="badge">Editor's pick</span>`;
       if (left === 0) badges += `<span class="badge">Sold out</span>`;
       else if (left <= 3) badges += `<span class="badge badge-hot">${left} seat${left > 1 ? "s" : ""} left</span>`;
     }
-    return `<div class="cover ${cls}" style="--h1:${c.h1};--h2:${c.h2}">
+    return `<div class="cover ${cls}" style="--tone:var(--tone-${c.cat})">
       <span class="cover-icon">${icon(c.cat)}</span>
       <div class="badges">${badges}</div>
-      <span class="cover-art">${esc(MENTORS[c.mentor].name)}</span>
     </div>`;
   }
 
@@ -204,14 +203,13 @@
           <h3>${esc(c.title)}</h3>
           <p class="by">with ${esc(m.name)}</p>
           <div class="facts"><span>${c.weeks} weeks</span><span>${c.sessions} sessions</span><span>${c.level}</span></div>
-          <div class="seats"><div class="bar"><i style="width:${pct}%"></i></div>${left === 0 ? "Fully booked — join waitlist" : `${left} of ${c.seats} seats left · Next: ${fmtDate(datesFor(c)[0], { month: "short", day: "numeric" })}`}</div>
+          <div class="seats"><div class="bar"><i style="width:${pct}%"></i></div>${left === 0 ? "Fully booked" : `<b class="foil">${left}</b> of ${c.seats} seats left · Next ${fmtDate(datesFor(c)[0], { month: "short", day: "numeric" })}`}</div>
           <div class="card-foot">
             <div class="price"><small>From</small>${money(c.price)}</div>
-            <button class="btn btn-gold btn-sm shine" data-book="${c.id}" ${left === 0 ? "disabled" : ""}>${left === 0 ? "Sold out" : "Book seat"}</button>
+            <button class="btn btn-primary btn-sm" data-book="${c.id}" ${left === 0 ? "disabled" : ""}>${left === 0 ? "Sold out" : "Book seat"}</button>
           </div>
         </div>
       </div>
-      <div class="glare"></div>
     </article>`;
   }
 
@@ -231,31 +229,9 @@
       $("#resultCount").textContent = `${list.length} masterclass${list.length === 1 ? "" : "es"}${state.cat !== "all" ? " in " + CATS[state.cat] : ""}`;
       $("#grid").innerHTML = list.length ? list.map(cardHTML).join("") :
         `<div class="empty"><h3>No masterclasses found</h3><p>Try a different search or category.</p><button class="btn btn-ghost btn-sm" id="resetFilters" style="margin-top:12px">Reset filters</button></div>`;
-      observeReveals($("#grid"));
-      bindTilt();
     };
     if (withSkeleton && !reduced) { skeletons(Math.min(6, Math.max(filtered().length, 3))); loadTimer = setTimeout(draw, 700); }
     else draw();
-  }
-
-  /* ---------- 3D tilt + glare ---------- */
-  function bindTilt() {
-    if (reduced || !window.matchMedia("(hover: hover)").matches) return;
-    $$(".card", $("#grid")).forEach((card) => {
-      card.addEventListener("pointermove", (e) => {
-        const r = card.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-        card.classList.add("tilting");
-        card.style.setProperty("--ry", `${(x - 0.5) * 10}deg`);
-        card.style.setProperty("--rx", `${(0.5 - y) * 8}deg`);
-        card.style.setProperty("--mx", `${x * 100}%`);
-        card.style.setProperty("--my", `${y * 100}%`);
-      });
-      card.addEventListener("pointerleave", () => {
-        card.classList.remove("tilting");
-        card.style.setProperty("--rx", "0deg"); card.style.setProperty("--ry", "0deg");
-      });
-    });
   }
 
   /* ---------- Overlays ---------- */
@@ -300,7 +276,7 @@
           <ol class="curriculum">${c.modules.map(([t, d]) => `<li><div><b>${esc(t)}</b><small>${esc(d)}</small></div></li>`).join("")}</ol>
         </div>
         <aside class="side-box">
-          <div class="price" style="font-size:44px"><small>From</small><span class="shimmer-text">${money(c.price)}</span></div>
+          <div class="price" style="font-size:44px"><small>From</small>${money(c.price)}</div>
           <div style="margin:20px 0">
             <div class="kv"><span>Duration</span><span>${c.weeks} weeks · ${c.sessions} sessions</span></div>
             <div class="kv"><span>Format</span><span>${esc(c.format)}</span></div>
@@ -308,7 +284,7 @@
             <div class="kv"><span>Class size</span><span>${c.seats} seats max</span></div>
           </div>
           <div class="seats"><div class="bar"><i style="width:${Math.round(((c.seats - left) / c.seats) * 100)}%"></i></div>${left} seats remaining</div>
-          <button class="btn btn-gold shine" style="width:100%;margin-top:22px" data-book="${c.id}" ${left === 0 ? "disabled" : ""}>${left === 0 ? "Sold out" : "Reserve your seat"} ${icon("arrow")}</button>
+          <button class="btn btn-primary" style="width:100%;margin-top:22px" data-book="${c.id}" ${left === 0 ? "disabled" : ""}>${left === 0 ? "Sold out" : "Reserve your seat"} ${icon("arrow")}</button>
           <button class="btn btn-ghost" style="width:100%;margin-top:10px" data-wish="${c.id}">${state.wish.has(c.id) ? "Saved to wishlist" : "Save for later"}</button>
           <div class="secure">${icon("lock")}Free cancellation up to 7 days before</div>
         </aside>
@@ -430,7 +406,7 @@
         <div class="kv"><span>${t.tier.name} × ${bk.qty}</span><span>${money(t.sub)}</span></div>
         ${bk.discount ? `<div class="kv"><span style="color:var(--ok)">Promo ${esc(bk.promo.toUpperCase())}</span><span style="color:var(--ok)">−${money(t.disc)}</span></div>` : ""}
       </div>
-      <div class="sum-total"><span class="muted">Total</span><b class="shimmer-text">${money(t.total)}</b></div>
+      <div class="sum-total"><span class="muted">Total</span><b>${money(t.total)}</b></div>
       <div class="secure">${icon("lock")}Secure reservation · Free cancellation</div>`;
   }
 
@@ -445,7 +421,7 @@
           <div class="bk-step">${stepBody()}</div>
           <div class="bk-actions">
             ${bk.step > 0 ? `<button class="btn btn-ghost" id="bkBack">${icon("back")}Back</button>` : `<button class="btn btn-ghost" data-close>Cancel</button>`}
-            <button class="btn btn-gold shine" id="bkNext" ${canNext() ? "" : "disabled"}>${last ? `Confirm booking · ${money(totals().total)}` : "Continue"} ${icon("arrow")}</button>
+            <button class="btn btn-primary" id="bkNext" ${canNext() ? "" : "disabled"}>${last ? `Confirm booking · ${money(totals().total)}` : "Continue"} ${icon("arrow")}</button>
           </div>
         </div>
         <aside class="bk-side" id="bkSide">${summaryHTML()}</aside>
@@ -469,7 +445,7 @@
     bk.booking = booking; bk.step = 4;
     updateBag();
     renderBooking();
-    renderGrid(false);
+    renderGrid(false); renderUpNext();
   }
 
   function qrHTML(seed) {
@@ -491,9 +467,9 @@
       <button class="close-btn" data-close aria-label="Close">${icon("close")}</button>
       <div class="confirm" id="confirmBox">
         <div class="check-anim">${icon("check")}</div>
-        <h3>You're <span class="serif-i shimmer-text">in</span>.</h3>
+        <h3>You're in.</h3>
         <p>Your seat is reserved, ${esc(b.name.split(" ")[0])}. A confirmation and welcome kit are on their way to ${esc(bk.email)}.</p>
-        <div class="ticket shine">
+        <div class="ticket">
           <div class="ticket-main">
             <small>Aurelia · ${esc(b.tier)} admission</small>
             <h4>${esc(b.title)}</h4>
@@ -506,30 +482,13 @@
               <div><span>Paid</span>${money(b.total)}</div>
             </div>
           </div>
-          <div class="ticket-stub">${qrHTML(b.ref)}<span class="ref">${b.ref}</span></div>
+          <div class="ticket-stub">${qrHTML(b.ref)}<span class="ref foil">${b.ref}</span></div>
         </div>
         <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
-          <button class="btn btn-gold shine" id="viewBookings">${icon("ticket")}View my bookings</button>
+          <button class="btn btn-primary" id="viewBookings">${icon("ticket")}View my bookings</button>
           <button class="btn btn-ghost" data-close>Keep exploring</button>
         </div>
       </div>`;
-    confetti($("#confirmBox"));
-  }
-
-  function confetti(box) {
-    if (reduced) return;
-    const colors = ["#f6e2a6", "#d6b26a", "#9d7934", "#fffaf0"];
-    for (let i = 0; i < 60; i++) {
-      const p = document.createElement("span");
-      p.className = "confetti";
-      p.style.left = Math.random() * 100 + "%";
-      p.style.background = colors[i % colors.length];
-      p.style.animationDuration = 1.8 + Math.random() * 1.8 + "s";
-      p.style.animationDelay = Math.random() * 0.5 + "s";
-      p.style.transform = `rotate(${Math.random() * 360}deg)`;
-      box.appendChild(p);
-      setTimeout(() => p.remove(), 4500);
-    }
   }
 
   // booking modal events (delegated)
@@ -580,7 +539,7 @@
   function renderDrawer() {
     const body = $("#drawerBody");
     if (!state.bookings.length) {
-      body.innerHTML = `<div class="drawer-empty">${icon("ticket")}<h4>No bookings yet</h4><p>Your reserved masterclasses will appear here.</p><a href="#courses" class="btn btn-gold btn-sm shine" data-close style="margin-top:12px">Browse masterclasses</a></div>`;
+      body.innerHTML = `<div class="drawer-empty">${icon("ticket")}<h4>No bookings yet</h4><p>Your reserved masterclasses will appear here.</p><a href="#courses" class="btn btn-primary btn-sm" data-close style="margin-top:12px">Browse masterclasses</a></div>`;
       return;
     }
     body.innerHTML = state.bookings.map((b, i) => `<div class="bk-item" style="animation-delay:${i * 0.06}s">
@@ -602,7 +561,7 @@
     if (course) state.seats[course.id] = Math.min(course.seats, seatsLeft(course) + b.qty);
     state.bookings.splice(i, 1);
     store.set("aurelia_bookings", state.bookings); store.set("aurelia_seats", state.seats);
-    updateBag(); renderDrawer(); renderGrid(false);
+    updateBag(); renderDrawer(); renderGrid(false); renderUpNext();
     toast("Booking cancelled — seats released");
   });
 
@@ -623,6 +582,8 @@
       toast(on ? "Saved to your wishlist" : "Removed from wishlist", "heart");
       return;
     }
+    const det = e.target.closest("[data-detail]");
+    if (det) return openDetail(det.dataset.detail);
     const chip = e.target.closest("[data-cat]");
     if (chip) { state.cat = chip.dataset.cat; renderChips(); renderGrid(); return; }
     if (e.target.closest("#resetFilters")) {
@@ -655,20 +616,30 @@
     }).join("");
   }
   function renderQuotes() {
-    const html = QUOTES.map(([q, n, c, col]) => `<blockquote class="quote"><span class="stars">★★★★★</span><p>“${esc(q)}”</p>
-      <footer><span style="background:${col}">${n.split(" ").map((w) => w[0]).join("")}</span><div>${esc(n)}<small>${esc(c)}</small></div></footer></blockquote>`).join("");
-    $("#quotes").innerHTML = html + html.replace(/class="quote"/g, 'class="quote" aria-hidden="true"');
+    $("#quotes").innerHTML = QUOTES.slice(0, 3).map(([q, n, c]) => `<blockquote class="quote"><p>“${esc(q)}”</p>
+      <footer>${esc(n)}<small>${esc(c)}</small></footer></blockquote>`).join("");
+  }
+  function renderUpNext() {
+    const list = [...COURSES].sort((a, b) => a.start - b.start).slice(0, 4);
+    $("#upNext").innerHTML = list.map((c) => {
+      const left = seatsLeft(c);
+      return `<li><button data-detail="${c.id}">
+        <span class="un-date">${fmtDate(datesFor(c)[0], { month: "short", day: "numeric" })}</span>
+        <span class="un-title">${esc(c.title)}<small>${esc(MENTORS[c.mentor].name)}</small></span>
+        <span class="un-seats"><b class="foil">${left}</b> left</span>
+      </button></li>`;
+    }).join("");
   }
   let billing = "monthly";
   function renderPlans() {
     $("#plans").innerHTML = PLANS.map((p) => {
       const amt = billing === "monthly" ? p.m : Math.round(p.m * 0.8);
-      return `<div class="plan ${p.featured ? "featured shimmer-border" : ""} reveal in">
-        <div class="plan-head"><h3>${p.name}</h3>${p.featured ? '<span class="tag">Most popular</span>' : ""}</div>
+      return `<div class="plan ${p.featured ? "featured" : ""}">
+        <div class="plan-head"><h3>${p.name}</h3>${p.featured ? '<span class="tag">Most chosen</span>' : ""}</div>
         <p class="desc">${p.desc}</p>
-        <div class="amount ${p.featured ? "shimmer-text" : ""}">$${amt}<small> / month${billing === "yearly" ? ", billed yearly" : ""}</small></div>
+        <div class="amount">$${amt}<small> / month${billing === "yearly" ? ", billed yearly" : ""}</small></div>
         <ul>${p.feats.map((f) => `<li>${icon("check")}${esc(f)}</li>`).join("")}</ul>
-        <button class="btn ${p.featured ? "btn-gold shine" : "btn-ghost"}" data-plan="${p.name}">Join ${p.name}</button>
+        <button class="btn ${p.featured ? "btn-primary" : "btn-ghost"}" data-plan="${p.name}">Join ${p.name}</button>
       </div>`;
     }).join("");
   }
@@ -687,11 +658,6 @@
 
   function renderFaq() {
     $("#faqList").innerHTML = FAQS.map(([q, a], i) => `<details ${i === 0 ? "open" : ""}><summary>${esc(q)}<span class="plus">${icon("plus")}</span></summary><p class="answer">${esc(a)}</p></details>`).join("");
-  }
-  function renderMarquee() {
-    const words = ["As featured in", "Monocle", "Kinfolk", "Wallpaper*", "The Gentlewoman", "Cereal", "Apartamento", "Fast Company", "Dezeen"];
-    const html = words.map((w) => `<span>${w}</span>`).join("");
-    $("#marquee").innerHTML = html + html;
   }
 
   $("#newsletter").addEventListener("submit", (e) => {
@@ -750,7 +716,7 @@
   renderQuotes();
   renderPlans();
   renderFaq();
-  renderMarquee();
+  renderUpNext();
   updateBag();
   observeReveals();
   requestAnimationFrame(moveTogglePill);
