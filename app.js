@@ -157,7 +157,7 @@
     const left = seatsLeft(c);
     let badges = "";
     if (extraBadges) {
-      if (c.featured) badges += `<span class="badge">Editor's pick</span>`;
+      if (c.featured) badges += `<span class="badge"><span class="foil">Editor's pick</span></span>`;
       if (left === 0) badges += `<span class="badge">Sold out</span>`;
       else if (left <= 3) badges += `<span class="badge badge-hot">${left} seat${left > 1 ? "s" : ""} left</span>`;
     }
@@ -205,7 +205,7 @@
           <div class="facts"><span>${c.weeks} weeks</span><span>${c.sessions} sessions</span><span>${c.level}</span></div>
           <div class="seats"><div class="bar"><i style="width:${pct}%"></i></div>${left === 0 ? "Fully booked" : `<b class="foil">${left}</b> of ${c.seats} seats left · Next ${fmtDate(datesFor(c)[0], { month: "short", day: "numeric" })}`}</div>
           <div class="card-foot">
-            <div class="price"><small>From</small>${money(c.price)}</div>
+            <div class="price"><small>From</small><span class="foil">${money(c.price)}</span></div>
             <button class="btn btn-primary btn-sm" data-book="${c.id}" ${left === 0 ? "disabled" : ""}>${left === 0 ? "Sold out" : "Book seat"}</button>
           </div>
         </div>
@@ -276,7 +276,7 @@
           <ol class="curriculum">${c.modules.map(([t, d]) => `<li><div><b>${esc(t)}</b><small>${esc(d)}</small></div></li>`).join("")}</ol>
         </div>
         <aside class="side-box">
-          <div class="price" style="font-size:44px"><small>From</small>${money(c.price)}</div>
+          <div class="price" style="font-size:44px"><small>From</small><span class="foil">${money(c.price)}</span></div>
           <div style="margin:20px 0">
             <div class="kv"><span>Duration</span><span>${c.weeks} weeks · ${c.sessions} sessions</span></div>
             <div class="kv"><span>Format</span><span>${esc(c.format)}</span></div>
@@ -406,7 +406,7 @@
         <div class="kv"><span>${t.tier.name} × ${bk.qty}</span><span>${money(t.sub)}</span></div>
         ${bk.discount ? `<div class="kv"><span style="color:var(--ok)">Promo ${esc(bk.promo.toUpperCase())}</span><span style="color:var(--ok)">−${money(t.disc)}</span></div>` : ""}
       </div>
-      <div class="sum-total"><span class="muted">Total</span><b>${money(t.total)}</b></div>
+      <div class="sum-total"><span class="muted">Total</span><b class="foil">${money(t.total)}</b></div>
       <div class="secure">${icon("lock")}Secure reservation · Free cancellation</div>`;
   }
 
@@ -469,7 +469,7 @@
         <div class="check-anim">${icon("check")}</div>
         <h3>You're in.</h3>
         <p>Your seat is reserved, ${esc(b.name.split(" ")[0])}. A confirmation and welcome kit are on their way to ${esc(bk.email)}.</p>
-        <div class="ticket">
+        <div class="ticket foil-border sheen">
           <div class="ticket-main">
             <small>Aurelia · ${esc(b.tier)} admission</small>
             <h4>${esc(b.title)}</h4>
@@ -634,10 +634,10 @@
   function renderPlans() {
     $("#plans").innerHTML = PLANS.map((p) => {
       const amt = billing === "monthly" ? p.m : Math.round(p.m * 0.8);
-      return `<div class="plan ${p.featured ? "featured" : ""}">
+      return `<div class="plan ${p.featured ? "featured foil-border" : ""}">
         <div class="plan-head"><h3>${p.name}</h3>${p.featured ? '<span class="tag">Most chosen</span>' : ""}</div>
         <p class="desc">${p.desc}</p>
-        <div class="amount">$${amt}<small> / month${billing === "yearly" ? ", billed yearly" : ""}</small></div>
+        <div class="amount"><span class="${p.featured ? "foil" : ""}">$${amt}</span><small> / month${billing === "yearly" ? ", billed yearly" : ""}</small></div>
         <ul>${p.feats.map((f) => `<li>${icon("check")}${esc(f)}</li>`).join("")}</ul>
         <button class="btn ${p.featured ? "btn-primary" : "btn-ghost"}" data-plan="${p.name}">Join ${p.name}</button>
       </div>`;
